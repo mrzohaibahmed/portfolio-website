@@ -1,0 +1,42 @@
+{
+  "name": "zohaib-ahmed-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio and services website for Zohaib Ahmed, Software Engineer.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "seo:audit": "node scripts/seo-audit.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.9",
+    "@vercel/analytics": "^2.0.1",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.83.0",
+    "next": "^16.4.6",
+    "next-mdx-remote": "^6.0.0",
+    "nodemailer": "^10.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3"
+  }
+}
