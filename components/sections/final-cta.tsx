@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { QuoteButton } from "@/components/sections/quote-link";
 import type { ProjectType } from "@/content/site";
-import { whatsappLink } from "@/lib/utils";
+import { whatsappLink } from "@/lib/links";
 
 interface FinalCtaProps {
   title?: string;

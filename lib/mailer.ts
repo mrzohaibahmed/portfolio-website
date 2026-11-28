@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
 import type { ContactFormData } from "@/lib/contact-schema";
-import { whatsappLink } from "@/lib/utils";
+import { whatsappLink } from "@/lib/links";
 
 export class MailConfigError extends Error {
   constructor(missing: string[]) {

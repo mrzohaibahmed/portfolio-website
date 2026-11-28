@@ -29,7 +29,10 @@ export default function AboutPage() {
       <section className="tone-base pb-20 md:pb-30" aria-label="My story">
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
-            <ProfilePhoto preload />
+            {/* Text first on mobile so the H1 + story paint first; photo sits left on desktop. */}
+            <div className="order-last lg:order-first">
+              <ProfilePhoto />
+            </div>
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-medium text-muted">
                 <MapPin aria-hidden="true" className="size-4" strokeWidth={2} />

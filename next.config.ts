@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  experimental: {
+    // The whole stylesheet is ~8 KB: inline it to remove a render-blocking request (faster FCP/LCP).
+    inlineCss: true,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

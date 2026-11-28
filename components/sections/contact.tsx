@@ -1,13 +1,13 @@
 import type { ComponentType, SVGProps } from "react";
 import { ChevronRight, Mail } from "lucide-react";
-import { site } from "@/content/site";
+import { budgets, projectTypes, site } from "@/content/site";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/sections/contact-form";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { mailtoLink, whatsappLink } from "@/lib/utils";
+import { mailtoLink, whatsappLink } from "@/lib/links";
 
 interface ContactMethod {
   label: string;
@@ -45,7 +45,13 @@ export function Contact() {
       <div className="mt-14 grid gap-4 md:mt-20 lg:grid-cols-[1.6fr_1fr]">
         <Reveal className="min-w-0">
           <Card className="h-full p-6 sm:p-8 md:p-10">
-            <ContactForm />
+            <ContactForm
+              projectTypes={projectTypes}
+              budgets={budgets}
+              successTitle={contact.successTitle}
+              successMessage={contact.successMessage}
+              emailHref={mailtoLink()}
+            />
           </Card>
         </Reveal>
 

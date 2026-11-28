@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { whatsappLink } from "@/lib/utils";
+import { whatsappLink } from "@/lib/links";
 
 export function Hero() {
   const { hero } = site;

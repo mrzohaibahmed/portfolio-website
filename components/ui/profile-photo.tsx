@@ -13,6 +13,7 @@ export function ProfilePhoto({ preload = false }: { preload?: boolean }) {
         height={photo.height}
         sizes="(min-width: 640px) 448px, calc(100vw - 40px)"
         preload={preload}
+        fetchPriority={preload ? "high" : undefined}
         className="h-full w-full object-cover"
       />
     </div>

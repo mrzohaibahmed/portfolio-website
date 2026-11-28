@@ -3,7 +3,7 @@ import { navLinks, site } from "@/content/site";
 import { projects, projectHref } from "@/content/projects";
 import { services, serviceHref } from "@/content/services";
 import { Container } from "@/components/ui/container";
-import { mailtoLink, whatsappLink } from "@/lib/utils";
+import { mailtoLink, whatsappLink } from "@/lib/links";
 
 const linkClass = "inline-block py-1 transition-colors hover:text-fg hover:underline underline-offset-4";
 

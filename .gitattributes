@@ -1,0 +1,14 @@
+# Normalise text files to LF everywhere (Windows, macOS, Linux, Vercel).
+* text=auto eol=lf
+
+# Never touch binary files (line-ending conversion would corrupt them).
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

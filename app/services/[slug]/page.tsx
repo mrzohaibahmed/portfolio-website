@@ -22,7 +22,7 @@ import { Steps } from "@/components/ui/steps";
 import { TextLink } from "@/components/ui/text-link";
 import { faqJsonLd, serviceJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
-import { whatsappLink } from "@/lib/utils";
+import { whatsappLink } from "@/lib/links";
 
 type Params = { slug: string };
 

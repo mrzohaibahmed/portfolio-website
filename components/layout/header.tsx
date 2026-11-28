@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { site, type NavLink } from "@/content/site";
+import type { NavLink } from "@/content/site";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -15,7 +15,15 @@ function sectionIdOf(href: string): string | null {
   return href.startsWith("/#") ? href.slice(2) : null;
 }
 
-export function Header({ links }: { links: readonly NavLink[] }) {
+interface HeaderProps {
+  name: string;
+  role: string;
+  ctaLabel: string;
+  links: readonly NavLink[];
+}
+
+/** Copy comes in as props so site content isn't bundled into client JS. */
+export function Header({ name, role, ctaLabel, links }: HeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -89,8 +97,8 @@ export function Header({ links }: { links: readonly NavLink[] }) {
       >
         <Container className="flex h-full items-center justify-between gap-6">
           <Link href="/" className="flex min-w-0 items-baseline gap-2" onClick={closeMenu}>
-            <span className="text-sm font-semibold tracking-tight">{site.person.name}</span>
-            <span className="hidden truncate text-xs text-muted sm:inline">{site.person.role}</span>
+            <span className="text-sm font-semibold tracking-tight">{name}</span>
+            <span className="hidden truncate text-xs text-muted sm:inline">{role}</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -112,7 +120,7 @@ export function Header({ links }: { links: readonly NavLink[] }) {
           <div className="flex items-center gap-1.5 sm:gap-3">
             <ThemeToggle />
             <Button href="/#contact" size="sm" className="hidden sm:inline-flex">
-              {site.ctaLabel}
+              {ctaLabel}
             </Button>
             <button
               ref={menuButtonRef}
@@ -157,7 +165,7 @@ export function Header({ links }: { links: readonly NavLink[] }) {
             </ul>
           </nav>
           <Button href="/#contact" size="lg" className="mt-8 w-full" onClick={closeMenu}>
-            {site.ctaLabel}
+            {ctaLabel}
           </Button>
         </Container>
       </div>

@@ -1,5 +1,5 @@
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
-import { whatsappLink } from "@/lib/utils";
+import { whatsappLink } from "@/lib/links";
 
 /** Floating WhatsApp shortcut, bottom-right on every screen size. */
 export function WhatsAppButton() {

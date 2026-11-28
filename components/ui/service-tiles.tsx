@@ -43,7 +43,7 @@ export function ServiceTiles({ headingLevel: Heading = "h3", className }: Servic
             >
               <Icon name={service.icon} className="size-11 text-link md:size-12" strokeWidth={1.5} />
               <Heading className="mt-6 text-title text-balance">{service.title}</Heading>
-              <p className="mx-auto mt-3 max-w-md text-lg text-balance text-muted md:text-xl">{service.tagline}</p>
+              <p className="mx-auto mt-3 max-w-md text-lg text-pretty text-muted md:text-xl">{service.tagline}</p>
               <ul className="mt-8 space-y-2.5 text-[15px] md:text-[17px]">
                 {service.highlights.map((item) => (
                   <li key={item} className="flex items-center justify-center gap-2">
@@ -70,7 +70,7 @@ export function ServiceTiles({ headingLevel: Heading = "h3", className }: Servic
           <div className="flex flex-col items-center rounded-[28px] border border-hairline px-6 py-14 text-center sm:px-10 md:py-16">
             <Icon name={copy.fallback.icon} className="size-10 text-link" strokeWidth={1.5} />
             <Heading className="mt-5 text-title">{copy.fallback.title}</Heading>
-            <p className="mx-auto mt-3 max-w-xl text-lg text-balance text-muted md:text-xl">{copy.fallback.description}</p>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-pretty text-muted md:text-xl">{copy.fallback.description}</p>
             <Button href="/#contact" size="lg" className="mt-8">
               {copy.fallback.cta}
             </Button>

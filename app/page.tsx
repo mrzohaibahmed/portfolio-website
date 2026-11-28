@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <JsonLd data={faqJsonLd(site.faq.items)} />
       <Hero />
-      <TechTicker />
+      <TechTicker title={site.techStack.title} items={site.techStack.items} />
       <ProblemSolution />
       <Services />
       <Work />

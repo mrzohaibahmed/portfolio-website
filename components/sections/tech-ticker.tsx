@@ -2,17 +2,16 @@
 
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 
 /**
  * Scrolling technology strip. Pauses on hover or via the button (WCAG 2.2.2);
  * reduced-motion users get a static, wrapped list instead.
+ * Copy comes in as props so site content isn't bundled into client JS.
  */
-export function TechTicker() {
+export function TechTicker({ title, items }: { title: string; items: readonly string[] }) {
   const [paused, setPaused] = useState(false);
-  const { title, items } = site.techStack;
 
   return (
     <section aria-labelledby="tech-title" className="tone-base border-y border-hairline py-10 md:py-14">
