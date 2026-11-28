@@ -52,6 +52,8 @@ npm run dev                  # http://localhost:3000
 | Variable | Required | Description |
 | --- | --- | --- |
 | `SITE_URL` | Recommended | Your public URL, e.g. `https://zohaibahmed.dev`. Used for `metadataBase`, canonical links, the sitemap and social cards. On Vercel it falls back to the production domain |
+| `WHATSAPP_NUMBER` | No | Your WhatsApp number with country code, e.g. `923001234567`. Overrides `content/site.ts` |
+| `WHATSAPP_DISPLAY` | No | How the number is shown, e.g. `+92 300 1234567`. Defaults to `+<number>` |
 | `SMTP_HOST` | Yes | SMTP server, e.g. `smtp.gmail.com` |
 | `SMTP_PORT` | Yes | `465` uses TLS; `587` uses STARTTLS |
 | `SMTP_USER` | Yes | SMTP username, usually your email address |
@@ -60,6 +62,8 @@ npm run dev                  # http://localhost:3000
 | `SMTP_FROM` | No | `From` header. Defaults to `"Zohaib Ahmed" <SMTP_USER>` |
 | `GOOGLE_SITE_VERIFICATION` | No | Adds the Google Search Console verification meta tag |
 | `ENABLE_VERCEL_ANALYTICS` | No | Set to `true` after turning on Analytics in the Vercel dashboard |
+
+Env vars are read at **build time** (the pages are static), so redeploy after changing them; Vercel does this when you click **Redeploy**.
 
 If the SMTP variables are missing, the site still builds and runs. The form shows a friendly error with a direct email link, and the reason is logged on the server.
 
@@ -78,7 +82,7 @@ All text lives in the `content/` folder, so you never need to touch components:
 
 **Placeholders to replace** (search for `PLACEHOLDER`):
 
-1. **WhatsApp:** `contactDetails.whatsappNumber` and `whatsappDisplay` (digits only, with country code, e.g. `923001234567`).
+1. **WhatsApp:** `contactDetails.whatsappNumber` and `whatsappDisplay` (digits only, with country code, e.g. `923001234567`), or set the `WHATSAPP_NUMBER` / `WHATSAPP_DISPLAY` env vars instead.
 2. **Domain:** `url`, or just set `SITE_URL`.
 3. **Stats:** `hero.stats`, with your real numbers.
 4. **Case studies:** review each one in `content/projects.ts` for accuracy. Add real metrics to `result`, point `github` at the repository (or remove it for private work), and add `live` / `cover` (a screenshot) if you have them.

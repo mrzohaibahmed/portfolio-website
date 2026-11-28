@@ -119,8 +119,8 @@ export const site = {
   contactDetails: {
     email: "zohaibahmad224@gmail.com",
     /** WhatsApp number: country code + number, digits only. */
-    whatsappNumber: "923000000000", // PLACEHOLDER — e.g. 923001234567
-    whatsappDisplay: "+92 300 000 0000", // PLACEHOLDER — how the number is shown
+    whatsappNumber: "923000000000", // PLACEHOLDER — e.g. 923001234567 (or set WHATSAPP_NUMBER)
+    whatsappDisplay: "+92 300 000 0000", // PLACEHOLDER — how it is shown (or set WHATSAPP_DISPLAY)
     whatsappMessage: "Hi Zohaib, I found your website and I'd like to discuss a project.",
     responseTime: "I usually reply within 24 hours.",
   },

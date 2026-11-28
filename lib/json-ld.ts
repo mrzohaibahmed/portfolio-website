@@ -1,5 +1,6 @@
 import { site, type FaqItem } from "@/content/site";
 import { services, serviceHref, type Service } from "@/content/services";
+import { whatsappNumber } from "@/lib/links";
 import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
 /** schema.org data is plain JSON; this keeps it loosely typed but serialisable. */
@@ -37,7 +38,7 @@ export function siteJsonLd(): JsonLd {
         url: siteUrl,
         image: absoluteUrl("/opengraph-image"),
         email: contactDetails.email,
-        telephone: `+${contactDetails.whatsappNumber}`,
+        telephone: `+${whatsappNumber}`,
         address: { "@type": "PostalAddress", addressCountry: person.countryCode },
         areaServed: { "@type": "Place", name: "Worldwide" },
         founder: { "@id": personId },

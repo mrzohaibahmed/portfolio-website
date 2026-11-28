@@ -7,7 +7,7 @@ import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { mailtoLink, whatsappLink } from "@/lib/links";
+import { mailtoLink, whatsappDisplay, whatsappLink } from "@/lib/links";
 
 interface ContactMethod {
   label: string;
@@ -21,7 +21,7 @@ const methods: ContactMethod[] = [
   { label: "Email", value: site.contactDetails.email, href: mailtoLink(), external: false, icon: Mail },
   {
     label: "WhatsApp",
-    value: site.contactDetails.whatsappDisplay,
+    value: whatsappDisplay,
     href: whatsappLink(),
     external: true,
     icon: WhatsAppIcon,
