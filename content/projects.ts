@@ -49,7 +49,8 @@ export const projects = [
     outcome:
       "One place for every IT request: employees raise tickets, IT hands work to outside vendors, and SLA alerts and reports keep everything on time.",
     tags: ["Python", "FastAPI", "React", "MySQL"],
-    // Private client repository and internal app — no `github` / `live` link.
+    // Public showcase repository with fictional demo data; the live client app stays private.
+    github: "https://github.com/mrzohaibahmed/it-helpdesk",
     seo: {
       title: "IT Help Desk: Ticketing & Vendor Portal | Zohaib Ahmed",
       description:
@@ -76,8 +77,8 @@ export const projects = [
       "Separate vendor portal with each vendor's own team and permissions",
       "SLA targets, vendor time estimates and automatic overdue alerts",
       "In-app and email notifications with automatic retries",
-      "Dashboard plus reports exported to CSV, Excel and PDF",
-      "Role-based permissions for employees, IT staff and vendors",
+      "Customisable dashboard plus reports exported to CSV, Excel and PDF",
+      "Fine-grained permissions for IT staff and for each vendor's team",
       "Tamper-proof audit log of every change",
       "Self-service password reset",
     ],
