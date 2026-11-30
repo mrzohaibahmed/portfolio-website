@@ -7,7 +7,10 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 
-/** Home-page "Selected work": project cards linking to their case studies. */
+/** How many projects the home page shows; with the "see every project" card this fills two rows of three. */
+const HOME_PROJECT_COUNT = 5;
+
+/** Home-page "Selected work": the first projects in content/projects.ts, linking to their case studies. */
 export function Work() {
   const section = site.workSection;
 
@@ -16,7 +19,7 @@ export function Work() {
       <SectionHeading id="work-title" eyebrow={section.eyebrow} title={section.title} description={section.description} />
 
       <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
+        {projects.slice(0, HOME_PROJECT_COUNT).map((project, index) => (
           <li key={project.slug} className="min-w-0">
             <Reveal delay={(index % 3) * 0.06} className="h-full">
               <ProjectCard project={project} />

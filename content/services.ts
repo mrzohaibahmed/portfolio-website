@@ -116,7 +116,7 @@ export const services = [
           "Often, yes. I'll review the current codebase and recommend whether to extend, refactor or rebuild — with clear reasons and costs for each option.",
       },
     ],
-    relatedProjects: ["gatesense", "century-gate-vms", "expense-tracker"],
+    relatedProjects: ["it-help-desk", "sportbook", "gatesense"],
     cta: {
       title: "Let's scope your web app.",
       description: "Tell me what you need. You'll get a clear plan and a fixed quote.",
@@ -359,7 +359,7 @@ export const services = [
           "Validated inputs, authentication and role-based access, rate limiting, encrypted connections, secrets kept out of code and audit logs for sensitive actions.",
       },
     ],
-    relatedProjects: ["century-gate-vms", "netpulse", "gatesense"],
+    relatedProjects: ["it-help-desk", "sportbook", "century-gate-vms"],
     cta: {
       title: "Need a solid backend?",
       description: "Tell me what you're connecting. I'll design an API and data model that scales.",

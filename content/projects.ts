@@ -43,6 +43,109 @@ export interface Project {
 
 export const projects = [
   {
+    slug: "it-help-desk",
+    title: "IT Help Desk",
+    category: "Ticketing & vendor portal",
+    outcome:
+      "One place for every IT request: employees raise tickets, IT hands work to outside vendors, and SLA alerts and reports keep everything on time.",
+    tags: ["Python", "FastAPI", "React", "MySQL"],
+    // Private client repository and internal app — no `github` / `live` link.
+    seo: {
+      title: "IT Help Desk: Ticketing & Vendor Portal | Zohaib Ahmed",
+      description:
+        "A live IT help desk: employees raise tickets, IT hands them to vendors through their own portal, with SLA alerts, email updates and Excel/PDF reports.",
+    },
+    summary:
+      "IT Help Desk is a ticketing system running in production for a company's internal IT team. Employees report IT problems in one place, IT reviews them and hands work to outside vendors through a separate vendor portal, and SLA alerts, email updates and reports make sure nothing slips through. I built it on my own, from database design to deployment.",
+    facts: [
+      { label: "Type", value: "Internal IT support platform" },
+      { label: "Role", value: "Sole developer, design to deployment" },
+      { label: "Stack", value: "FastAPI, React, TypeScript, MySQL" },
+    ],
+    problem: [
+      "Without a central help desk, IT requests arrive through chats, calls and emails. There's no single list of what's open, how urgent it is or who is working on it — and once a problem is passed to an outside vendor, IT loses sight of it until someone chases.",
+      "The team needed one system for employees, IT staff and vendors, each seeing only what they should, with clear deadlines by severity and reports for management. It also had to run reliably on the company's existing shared hosting, with no server administrator.",
+    ],
+    solution: [
+      "I built a FastAPI back end with a React and TypeScript front end and a MySQL database. Employees submit tickets with a severity, module, category and attachments; IT reviews them and, when needed, sends them to a vendor. Vendors work in their own portal, where they see only their company's tickets and can manage their own team.",
+      "Every severity has an SLA target. Vendors must give an estimated fix time before they can update a ticket, and IT is alerted when an estimate misses the target, at 80% of the time and again when it runs out. Statuses change automatically as work moves along, and everyone is kept informed by in-app notifications and email.",
+      "Because the hosting has no terminal access, the app sets itself up: on start it applies database updates safely, one process at a time, and reports its own health. Every change is written to an audit log that can't be edited, and each release ships with a tested rollback plan.",
+    ],
+    features: [
+      "Tickets with severity, module, category and file attachments",
+      "Separate vendor portal with each vendor's own team and permissions",
+      "SLA targets, vendor time estimates and automatic overdue alerts",
+      "In-app and email notifications with automatic retries",
+      "Dashboard plus reports exported to CSV, Excel and PDF",
+      "Role-based permissions for employees, IT staff and vendors",
+      "Tamper-proof audit log of every change",
+      "Self-service password reset",
+    ],
+    result: [
+      "The help desk is live in production. Every IT request is tracked in one place, vendors work to clear deadlines, and reports for management are an export away. New features ship in frequent releases backed by automated back-end, front-end and end-to-end tests, each with a rollback plan.",
+    ],
+    stack: [
+      { name: "Python + FastAPI", use: "API, SLA logic, notifications and reports" },
+      { name: "React + TypeScript", use: "Employee, IT and vendor web apps" },
+      { name: "MySQL", use: "Tickets, users, settings and audit log" },
+      { name: "SQLAlchemy + Alembic", use: "Data access and automatic database updates" },
+      { name: "pytest, Vitest, Playwright", use: "Automated back-end, front-end and end-to-end tests" },
+    ],
+    services: ["custom-web-apps", "backend-apis"],
+  },
+  {
+    slug: "sportbook",
+    title: "SportBook",
+    category: "Booking marketplace",
+    outcome:
+      "Players find, book and pay for sports courts online, venue owners are paid out automatically — and the same slot can never be sold twice.",
+    tags: ["Next.js", "MongoDB", "Stripe", "Firebase"],
+    github: "https://github.com/mrzohaibahmed/Modified-SportBook",
+    seo: {
+      title: "SportBook Case Study: Sports Booking Platform | Zohaib Ahmed",
+      description:
+        "SportBook is a booking marketplace for sports venues: live availability, Stripe Connect payouts to owners, dynamic pricing and no double bookings. Next.js.",
+    },
+    summary:
+      "SportBook is an online booking marketplace for indoor sports venues — cricket, futsal, badminton and more. Players see live availability, book a court and pay in one flow; venue owners manage their grounds and receive payouts automatically; and admins verify every venue before it goes live. I built it with one other developer, leading the back end, payments and booking logic.",
+    facts: [
+      { label: "Type", value: "Booking marketplace" },
+      { label: "Role", value: "Lead back-end developer (team of two)" },
+      { label: "Stack", value: "Next.js, MongoDB, Stripe Connect, Firebase" },
+    ],
+    problem: [
+      "Most indoor sports venues still take bookings by phone or WhatsApp. Players can't see what's free without asking, owners juggle paper calendars and cash, and two people can easily end up booked into the same slot.",
+      "An online marketplace fixes that only if it can be trusted with money: every slot must be sold exactly once, every payment must turn into a booking — or a refund — and each owner must receive their share without manual work.",
+    ],
+    solution: [
+      "I built SportBook as a Next.js application with its own API, MongoDB for data, Firebase for sign-in and Stripe Connect for payments. Each payment is split automatically: 90% goes to the venue owner and 10% to the platform.",
+      "When a player picks a slot, it's held for five minutes while they pay. The database itself rejects a second hold on the same court and time, so double bookings are impossible even when two people click at once. Stripe confirms every payment directly to the server, so a booking is still created if the player closes the browser — and if a slot is somehow taken in the meantime, the payment is refunded automatically.",
+      "I then prepared it for production: every API request is verified on the server, sensitive endpoints are rate-limited, owners' ID and business documents are stored privately and shown to admins through short-lived links, errors are reported to Sentry, and automated tests run on every push.",
+    ],
+    features: [
+      "Live court availability with 5-minute holds during checkout",
+      "Online payments with automatic 90/10 owner payouts (Stripe Connect)",
+      "Automatic refunds when a paid slot can't be confirmed",
+      "Optional same-day dynamic pricing for peak hours, weekends and weather",
+      "Slot recommendations that adjust weekly from what players actually book",
+      "Player–owner messaging, reviews, favourites and a help chatbot",
+      "Map search for nearby venues",
+      "Admin verification of venues and owners, with revenue analytics",
+    ],
+    result: [
+      "The booking and payment flow is covered by automated tests that run on every push — including one that sends two bookings for the same slot at the same moment and confirms only one succeeds. Payments can't be lost between Stripe and the database, refunds can't be issued twice, and owners are paid without anyone moving money by hand.",
+    ],
+    stack: [
+      { name: "Next.js", use: "Web app and REST API" },
+      { name: "MongoDB", use: "Grounds, bookings, slot holds and messages" },
+      { name: "Stripe Connect", use: "Checkout, owner payouts and refunds" },
+      { name: "Firebase", use: "Sign-in and private document storage" },
+      { name: "Vitest + GitHub Actions", use: "Automated tests on every push" },
+      { name: "Sentry", use: "Error monitoring for payments and webhooks" },
+    ],
+    services: ["custom-web-apps", "backend-apis"],
+  },
+  {
     slug: "netpulse",
     title: "NetPulse",
     category: "Monitoring platform",
