@@ -86,7 +86,7 @@ All text lives in the `content/` folder, so you never need to touch components:
 2. **Domain:** `url`, or just set `SITE_URL`.
 3. **Stats:** `hero.stats`, with your real numbers.
 4. **Case studies:** review each one in `content/projects.ts` for accuracy. Add real metrics to `result`, point `github` at the repository (or remove it for private work), and add `live` / `cover` (a screenshot) if you have them.
-5. **Photo:** add your photo to `public/images/` (ideally square) and update `about.photo` (`src`, `width`, `height`).
+5. **Photo:** done (`public/images/zohaib-ahmed.jpg`). To change it, add a square photo to `public/images/` and update `about.photo` (`src`, `width`, `height`).
 6. **CV:** done. To update it, replace `public/cv/Zohaib-Ahmed-CV.pdf` (keep the file name).
 
 **SEO copy rules:** keep each `seo.title` to **50–60 characters** and each `seo.description` to **140–160**. The build prints a `[seo]` warning if one is off, and `npm run seo:audit` checks the rendered pages.
@@ -167,7 +167,7 @@ components/
 content/       site.ts, services.ts, projects.ts, blog/*.mdx
 lib/           seo, json-ld, og, blog, contact schema, mailer, rate limiter, theme, utils
 scripts/       seo-audit.mjs
-public/        Profile photo placeholder, CV (cv/Zohaib-Ahmed-CV.pdf)
+public/        Profile photo (images/zohaib-ahmed.jpg), CV (cv/Zohaib-Ahmed-CV.pdf)
 ```
 
 ## Notes

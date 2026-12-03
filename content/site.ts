@@ -321,11 +321,11 @@ export const site = {
     eyebrow: "About",
     title: "Hi, I'm Zohaib.",
     description: "Software engineer in Pakistan, working with clients worldwide.",
-    // Replace with your own photo: put it in /public/images and update src + size.
+    // To change the photo: put it in /public/images (square) and update src + size.
     photo: {
-      src: "/images/profile-placeholder.jpg", // PLACEHOLDER
-      width: 800,
-      height: 800,
+      src: "/images/zohaib-ahmed.jpg",
+      width: 1000,
+      height: 1000,
       alt: "Portrait of Zohaib Ahmed, software engineer",
     },
     bio: [
