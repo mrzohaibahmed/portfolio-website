@@ -338,7 +338,7 @@ export const site = {
       "Flexible hours for US, UK, EU & Gulf clients",
     ],
     moreLabel: "More about me",
-    cvPath: "/cv/Zohaib-Ahmed-CV.pdf", // PLACEHOLDER — replace the PDF in /public/cv
+    cvPath: "/cv/Zohaib-Ahmed-CV.pdf", // To update the CV, replace the PDF in /public/cv (keep the file name)
     cvLabel: "Download CV",
   },
 
