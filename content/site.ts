@@ -111,6 +111,8 @@ export const site = {
     firstName: "Zohaib",
     role: "Software Engineer",
     location: "Pakistan",
+    /** City, used in structured data (JSON-LD). */
+    city: "Lahore",
     countryCode: "PK",
     positioning:
       "I build modern, AI-powered solutions that solve business problems efficiently — from idea to production.",
